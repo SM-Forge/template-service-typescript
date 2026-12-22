@@ -13,5 +13,6 @@ ENV NODE_ENV=production PORT=8080
 COPY package.json ./
 COPY --from=build /app/dist ./dist
 EXPOSE 8080
-USER nonroot
+# distroless "nonroot"; numeric so Kubernetes runAsNonRoot can verify it
+USER 65532:65532
 CMD ["dist/main.js"]
